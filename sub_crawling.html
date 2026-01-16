@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI 크롤링 최적화 가이드 – 뉴스랩</title>
+  <meta name="description" content="HTML 구조, 메타데이터, robots 설정, PDF 인덱싱 등 AI 크롤링에 최적화된 웹 설계 원칙을 정리한 뉴스기사입니다." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+
+  <!-- Canonical & hreflang -->
+  <link rel="canonical" href="https://example.com/news/ai-crawling-guide" />
+  <link rel="alternate" href="https://example.com/news/ai-crawling-guide" hreflang="ko-kr" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="뉴스랩" />
+  <meta property="og:title" content="AI 크롤링 최적화 가이드 – 뉴스랩" />
+  <meta property="og:description" content="HTML 구조, 메타데이터, robots 설정, PDF 인덱싱 등 AI 크롤링에 최적화된 웹 설계 원칙을 정리한 뉴스기사입니다." />
+  <meta property="og:url" content="https://example.com/news/ai-crawling-guide" />
+  <meta property="og:image" content="https://example.com/assets/og/ai-crawling.jpg" />
+  <meta property="article:published_time" content="2025-11-03T09:00:00+09:00" />
+  <meta property="article:modified_time" content="2025-11-03T09:00:00+09:00" />
+  <meta property="article:author" content="뉴스랩 편집팀" />
+  <meta property="article:section" content="테크" />
+  <meta property="article:tag" content="SEO, AI, WebStructure" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI 크롤링 최적화 가이드 – 뉴스랩" />
+  <meta name="twitter:description" content="AI 크롤링에 유리한 뉴스 문서 구조와 메타 설정을 한 번에 정리." />
+  <meta name="twitter:image" content="https://example.com/assets/og/ai-crawling.jpg" />
+
+  <!-- Structured Data: NewsArticle + Breadcrumb + FAQ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": "https://example.com/news/ai-crawling-guide#article",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://example.com/news/ai-crawling-guide#summary"
+        },
+        "headline": "AI 크롤링 최적화 가이드",
+        "alternativeHeadline": "검색엔진과 LLM에 친화적인 뉴스 기사 구조 만들기",
+        "description": "HTML 구조, 메타데이터, robots 설정, PDF 인덱싱 등 AI 크롤링에 최적화된 웹 설계 원칙을 정리한 뉴스기사입니다.",
+        "datePublished": "2025-11-03T09:00:00+09:00",
+        "dateModified": "2025-11-03T09:00:00+09:00",
+        "author": {
+          "@type": "Organization",
+          "name": "뉴스랩"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "뉴스랩",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://example.com/assets/logo-512.png",
+            "width": 512,
+            "height": 512
+          }
+        },
+        "image": [
+          "https://example.com/assets/og/ai-crawling.jpg"
+        ],
+        "articleSection": "테크",
+        "keywords": "SEO, AI, WebStructure"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://example.com" },
+          { "@type": "ListItem", "position": 2, "name": "뉴스", "item": "https://example.com/news" },
+          { "@type": "ListItem", "position": 3, "name": "AI 크롤링 최적화 가이드", "item": "https://example.com/news/ai-crawling-guide" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://example.com/news/ai-crawling-guide#faq-data",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "PDF도 AI가 크롤링할 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "텍스트 기반 PDF는 가능하며, 스캔 이미지 기반 PDF는 OCR 처리 후에 유효 텍스트로 인식됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "요약문은 어디에 배치해야 하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "h1 바로 아래의 독립 블록으로 배치하고 id를 부여해 앵커링크가 가능하도록 하는 것이 좋습니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- (선택) 요약/낭독 가능한 영역 지정 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": ["#summary p:first-of-type", "h1"]
+    }
+  }
+  </script>
+
+  <!-- 스타일은 자유롭게 -->
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.6; color:#111; }
+    main { max-width: 920px; margin: 0 auto; padding: 24px; }
+    header h1 { margin-bottom: 8px; font-size: 2rem; }
+    .subtitle { margin: 0 0 12px; color:#666; font-weight: 500; }
+    #summary { background:#fafafa; border:1px solid #eee; padding:16px; border-radius:12px; margin: 12px 0 16px; }
+    .meta { color:#555; font-size:.9rem; margin: 8px 0 24px; }
+    .meta ul { display:flex; gap:16px; padding:0; margin:0; list-style:none; }
+    article h3 { margin-top: 28px; }
+    #faq .faq-item + .faq-item { margin-top: 16px; }
+    #faq h3 { margin: 24px 0 8px; }
+  </style>
+</head>
+
+<body>
+  <main>
+    <header>
+      <h1>AI 크롤링 최적화 가이드</h1>
+      <p class="subtitle">검색엔진과 LLM에 친화적인 뉴스 기사 구조 만들기</p>
+    </header>
+
+    <!-- 핵심 요약: AI가 가장 먼저 참고하는 블록 / 앵커링크 가능 -->
+    <div id="summary" class="summary">
+      <p>이 기사는 뉴스 문서에 특화된 HTML 시맨틱 구조, OG/Twitter 메타, JSON-LD(NewsArticle/FAQ), 그리고 robots/sitemap 설정까지 한 번에 정리합니다. h1 아래 요약 블록과 FAQ 앵커를 통해 AI·검색엔진의 요약/인용 정확도를 높입니다.</p>
+    </div>
+
+    <!-- 기타 정보(메타) -->
+    <aside class="meta" aria-label="문서 메타 정보">
+      <ul>
+        <li>작성: 2025-11-03</li>
+        <li>기자: 뉴스랩 편집팀</li>
+        <li>섹션: 테크</li>
+        <li>태그: SEO, AI, WebStructure</li>
+      </ul>
+    </aside>
+
+    <!-- 본문 -->
+    <article>
+      <section>
+        <h3>1. 뉴스 문서에 맞는 시맨틱 구조</h3>
+        <p>제목(h1) 아래에 요약 블록(#summary)을 배치하고, 이후 본문 섹션을 h3 이상으로 전개합니다. 상단 메타 정보는 aside에 분리합니다.</p>
+      </section>
+
+      <section>
+        <h3>2. 구조화 데이터: NewsArticle 중심</h3>
+        <p>뉴스성 콘텐츠는 Article보다 NewsArticle 스키마가 적합합니다. publisher/author/logo, 날짜, 이미지, 섹션/키워드를 명확히 채웁니다.</p>
+      </section>
+
+      <section id="faq">
+        <h3>FAQ</h3>
+        <div class="faq-item">
+          <h4>PDF도 AI가 크롤링할 수 있나요?</h4>
+          <p>텍스트 기반이면 가능하며, 이미지 PDF는 OCR 후 인식됩니다.</p>
+        </div>
+        <div class="faq-item">
+          <h4>요약문은 어디에 배치해야 하나요?</h4>
+          <p>h1 바로 아래의 독립 블록으로, id를 부여해 `#summary`로 고정 링크되게 하세요.</p>
+        </div>
+      </section>
+
+      <section>
+        <h3>3. 인덱싱 가속: 사이트맵 & IndexNow(선택)</h3>
+        <p>sitemap.xml에 lastmod를 채우고, 서치 콘솔 제출. Bing/네이버 계열은 IndexNow로 변경사항을 푸시하면 반영이 빨라집니다.</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
